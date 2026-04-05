@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النسخة الاحترافية - اختبار السلوك الإنساني</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --neutral-border: #dbe3ef;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Tahoma", "Arial", sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 22px;
+      border: 1px solid #e6edf8;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      background: #f8fbff;
+      border: 1px solid var(--neutral-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .stat .value {
+      font-weight: 700;
+      font-size: 22px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e6edf8;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: 22px;
+    }
+
+    .question {
+      border: 1px solid var(--neutral-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+      transition: 0.2s ease;
+    }
+
+    .question:hover {
+      border-color: #bfd1f5;
+      transform: translateY(-1px);
+    }
+
+    .question h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--neutral-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      line-height: 1.7;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+
+    .option input {
+      margin-left: 10px;
+      transform: scale(1.1);
+    }
+
+    .option.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .option.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #991b1b;
+      font-weight: 700;
+    }
+
+    .option.dimmed {
+      opacity: 0.92;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct-text {
+      color: #047857;
+    }
+
+    .feedback.wrong-text {
+      color: #b91c1c;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      flex: 1 1 220px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #eef4ff;
+      color: var(--primary-dark);
+      border: 1px solid #c8dafd;
+      flex: 1 1 180px;
+    }
+
+    .btn-secondary:hover {
+      background: #e2ecff;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #f8fbff;
+      border: 1px solid var(--neutral-border);
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-box h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    .result-box p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .result-highlight {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px;
+      }
+
+      .hero,
+      .section-card {
+        padding: 16px;
+      }
+
+      .hero h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="hero">
+      <h1>اختبار السلوك الإنساني</h1>
+      <p>
+        نسخة احترافية بدون مؤقت، فيها تصحيح مباشر، درجة نهائية، نسبة مئوية، وتقييم عام.
+        بعد الضغط على زر <strong>تصحيح الاختبار</strong> راح يوضح لك الصحيح والخطأ لكل سؤال.
+      </p>
+
+      <div class="topbar">
+        <div class="stat">
+          <div class="label">عدد الأسئلة</div>
+          <div class="value" id="totalQuestions">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">الأسئلة المجابة</div>
+          <div class="value" id="answeredCount">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">الدرجة الحالية</div>
+          <div class="value" id="liveScore">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2 class="section-title">الأسئلة</h2>
+      <div id="quiz"></div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="submitQuiz()">تصحيح الاختبار</button>
+        <button class="btn-secondary" onclick="resetQuiz()">إعادة المحاولة</button>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <h2>النتيجة النهائية</h2>
+        <p class="result-highlight" id="finalScore"></p>
+        <p id="percentageText"></p>
+        <span class="pill" id="ratingText"></span>
+        <p class="footer-note">ملاحظة: الأسئلة غير المجابة تُحسب خطأ حتى يتم اختيار إجابة لها.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        type: "tf",
+        q: "1. السلوك الإنساني يتأثر فقط بالعوامل البيولوجية.",
+        options: ["صح", "خطأ"],
+        answer: 1
+      },
+      {
+        type: "tf",
+        q: "2. البيئة الاجتماعية تشمل الأسرة والمدرسة ووسائل الإعلام.",
+        options: ["صح", "خطأ"],
+        answer: 0
+      },
+      {
+        type: "tf",
+        q: "3. التنشئة الاجتماعية تبدأ في مرحلة المراهقة فقط.",
+        options: ["صح", "خطأ"],
+        answer: 1
+      },
+      {
+        type: "tf",
+        q: "4. الثقافة تؤثر في تشكيل قيم وسلوك الأفراد.",
+        options: ["صح", "خطأ"],
+        answer: 0
+      },
+      {
+        type: "tf",
+        q: "5. الجماعات الأولية تتميز بالعلاقات الرسمية فقط.",
+        options: ["صح", "خطأ"],
+        answer: 1
+      },
+      {
+        type: "tf",
+        q: "6. الضبط الاجتماعي يهدف إلى تنظيم سلوك الأفراد في المجتمع.",
+        options: ["صح", "خطأ"],
+        answer: 0
+      },
+      {
+        type: "tf",
+        q: "7. القيم والمعايير الاجتماعية شيء واحد تمامًا.",
+        options: ["صح", "خطأ"],
+        answer: 1
+      },
+      {
+        type: "tf",
+        q: "8. وسائل التواصل الحديثة لا تؤثر على السلوك الإنساني.",
+        options: ["صح", "خطأ"],
+        answer: 1
+      },
+      {
+        type: "tf",
+        q: "9. الأسرة تُعد من أهم مؤسسات التنشئة الاجتماعية.",
+        options: ["صح", "خطأ"],
+        answer: 0
+      },
+      {
+        type: "tf",
+        q: "10. التفاعل الاجتماعي يحدث فقط بين شخصين.",
+        options: ["صح", "خطأ"],
+        answer: 1
+      },
+
+      {
+        type: "mcq",
+        q: "11. أي مما يلي يُعد من مؤسسات التنشئة الاجتماعية؟",
+        options: ["A) المدرسة", "B) الأسرة", "C) وسائل الإعلام", "D) جميع ما سبق"],
+        answer: 3
+      },
+      {
+        type: "mcq",
+        q: "12. السلوك الإنساني هو:",
+        options: ["A) تصرفات عشوائية فقط", "B) استجابات الفرد للمؤثرات الداخلية والخارجية", "C) أفعال غير واعية دائمًا", "D) لا يتأثر بالمجتمع"],
+        answer: 1
+      },
+      {
+        type: "mcq",
+        q: "13. الجماعات الثانوية تتميز بـ:",
+        options: ["A) علاقات عاطفية قوية", "B) علاقات رسمية", "C) قلة الأعضاء", "D) الروابط الأسرية"],
+        answer: 1
+      },
+      {
+        type: "mcq",
+        q: "14. من أمثلة الضبط الاجتماعي:",
+        options: ["A) القوانين", "B) العادات", "C) التقاليد", "D) جميع ما سبق"],
+        answer: 3
+      },
+      {
+        type: "mcq",
+        q: "15. الثقافة تشمل:",
+        options: ["A) القيم", "B) العادات", "C) اللغة", "D) جميع ما سبق"],
+        answer: 3
+      },
+      {
+        type: "mcq",
+        q: "16. التفاعل الاجتماعي يعني:",
+        options: ["A) العيش الفردي", "B) التواصل بين الأفراد", "C) الانعزال", "D) التفكير الداخلي"],
+        answer: 1
+      },
+      {
+        type: "mcq",
+        q: "17. التنشئة الاجتماعية تهدف إلى:",
+        options: ["A) عزل الفرد", "B) دمج الفرد في المجتمع", "C) إضعاف العلاقات", "D) إلغاء القيم"],
+        answer: 1
+      },
+      {
+        type: "mcq",
+        q: "18. من العوامل المؤثرة في السلوك:",
+        options: ["A) الوراثة", "B) البيئة", "C) الثقافة", "D) جميع ما سبق"],
+        answer: 3
+      },
+      {
+        type: "mcq",
+        q: "19. الجماعات الأولية مثل:",
+        options: ["A) الأسرة", "B) الشركات", "C) المؤسسات الحكومية", "D) المنظمات الدولية"],
+        answer: 0
+      },
+      {
+        type: "mcq",
+        q: "20. القيم هي:",
+        options: ["A) قوانين مكتوبة", "B) معايير تحدد ما هو مرغوب", "C) أفعال عشوائية", "D) عادات قديمة فقط"],
+        answer: 1
+      },
+      {
+        type: "mcq",
+        q: "21. أي مما يلي يعكس مفهوم الضبط غير الرسمي؟",
+        options: ["A) القوانين", "B) الشرطة", "C) العادات والتقاليد", "D) المحاكم"],
+        answer: 2
+      },
+      {
+        type: "mcq",
+        q: "22. تأثير وسائل الإعلام على السلوك يكون:",
+        options: ["A) سلبي فقط", "B) إيجابي فقط", "C) إيجابي وسلبي", "D) لا تأثير له"],
+        answer: 2
+      },
+      {
+        type: "mcq",
+        q: "23. التنشئة الاجتماعية الثانوية تحدث في:",
+        options: ["A) الأسرة", "B) المدرسة والعمل", "C) الطفولة فقط", "D) المنزل فقط"],
+        answer: 1
+      },
+      {
+        type: "mcq",
+        q: "24. أي مما يلي يُعد عنصرًا من عناصر الثقافة غير المادية؟",
+        options: ["A) الملابس", "B) الأدوات", "C) القيم", "D) المباني"],
+        answer: 2
+      },
+      {
+        type: "mcq",
+        q: "25. التفاعل الاجتماعي الناجح يعتمد على:",
+        options: ["A) العزلة", "B) التواصل", "C) التجاهل", "D) الصمت"],
+        answer: 1
+      }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    const totalQuestionsEl = document.getElementById("totalQuestions");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const liveScoreEl = document.getElementById("liveScore");
+    const resultBox = document.getElementById("resultBox");
+    const finalScore = document.getElementById("finalScore");
+    const percentageText = document.getElementById("percentageText");
+    const ratingText = document.getElementById("ratingText");
+
+    function renderQuiz() {
+      quiz.innerHTML = "";
+      questions.forEach((question, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question";
+        card.dataset.questionIndex = qIndex;
+
+        const title = document.createElement("h3");
+        title.textContent = question.q;
+        card.appendChild(title);
+
+        const optionsWrap = document.createElement("div");
+        optionsWrap.className = "options";
+
+        question.options.forEach((option, oIndex) => {
+          const label = document.createElement("label");
+          label.className = "option";
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `q${qIndex}`;
+          input.value = oIndex;
+          input.addEventListener("change", updateAnsweredCount);
+
+          const span = document.createElement("span");
+          span.textContent = option;
+
+          label.appendChild(input);
+          label.appendChild(span);
+          optionsWrap.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.id = `feedback-${qIndex}`;
+
+        card.appendChild(optionsWrap);
+        card.appendChild(feedback);
+        quiz.appendChild(card);
+      });
+
+      totalQuestionsEl.textContent = questions.length;
+      updateAnsweredCount();
+    }
+
+    function updateAnsweredCount() {
+      let answered = 0;
+      questions.forEach((_, qIndex) => {
+        const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+        if (selected) answered++;
+      });
+      answeredCountEl.textContent = answered;
+    }
+
+    function getRating(percentage) {
+      if (percentage === 100) return "ممتاز جدًا";
+      if (percentage >= 90) return "ممتاز";
+      if (percentage >= 80) return "جيد جدًا";
+      if (percentage >= 70) return "جيد";
+      if (percentage >= 60) return "مقبول";
+      return "يحتاج مراجعة";
+    }
+
+    function submitQuiz() {
+      let score = 0;
+
+      questions.forEach((question, qIndex) => {
+        const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+        const optionLabels = document.querySelectorAll(`input[name="q${qIndex}"]`);
+        const feedback = document.getElementById(`feedback-${qIndex}`);
+
+        optionLabels.forEach((input, oIndex) => {
+          const label = input.parentElement;
+          label.classList.remove("correct", "wrong", "dimmed");
+
+          if (oIndex === question.answer) {
+            label.classList.add("correct");
+          } else {
+            label.classList.add("dimmed");
+          }
+
+          if (selected && Number(selected.value) === oIndex && oIndex !== question.answer) {
+            label.classList.remove("dimmed");
+            label.classList.add("wrong");
+          }
+        });
+
+        if (selected && Number(selected.value) === question.answer) {
+          score++;
+          feedback.textContent = "إجابتك صحيحة.";
+          feedback.className = "feedback show correct-text";
+        } else if (!selected) {
+          feedback.textContent = `ما تم اختيار إجابة. الإجابة الصحيحة هي: ${question.options[question.answer]}`;
+          feedback.className = "feedback show wrong-text";
+        } else {
+          feedback.textContent = `إجابتك غير صحيحة. الإجابة الصحيحة هي: ${question.options[question.answer]}`;
+          feedback.className = "feedback show wrong-text";
+        }
+      });
+
+      const percentage = Math.round((score / questions.length) * 100);
+      liveScoreEl.textContent = score;
+      finalScore.textContent = `درجتك: ${score} من ${questions.length}`;
+      percentageText.textContent = `النسبة: ${percentage}%`;
+      ratingText.textContent = `التقييم: ${getRating(percentage)}`;
+      resultBox.classList.add("show");
+      updateAnsweredCount();
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      questions.forEach((_, qIndex) => {
+        const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+        if (selected) selected.checked = false;
+
+        const optionLabels = document.querySelectorAll(`input[name="q${qIndex}"]`);
+        optionLabels.forEach((input) => {
+          input.parentElement.classList.remove("correct", "wrong", "dimmed");
+        });
+
+        const feedback = document.getElementById(`feedback-${qIndex}`);
+        feedback.textContent = "";
+        feedback.className = "feedback";
+      });
+
+      resultBox.classList.remove("show");
+      liveScoreEl.textContent = 0;
+      updateAnsweredCount();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
